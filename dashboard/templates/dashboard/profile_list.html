@@ -1,0 +1,72 @@
+{% extends 'dashboard/base_admin.html' %}
+{% block title %}Profil{% endblock %}
+{% block content %}
+
+<style>
+.custom-input {
+  background-color: #1a1a1a !important;
+  color: #00ff88 !important;
+  border: 1px solid #00cc66 !important;
+  border-radius: 8px;
+  font-size: 14px;
+  padding: 8px 10px;
+  transition: all 0.3s ease;
+}
+.custom-input:focus {
+  background-color: #121212 !important;
+  color: #00ff99 !important;
+  box-shadow: 0 0 8px #00ff99;
+  border-color: #00ff99 !important;
+}
+.custom-input[disabled] {
+  opacity: 0.7;
+}
+.btn-outline-success:hover {
+  background-color: #00ff99;
+  color: #000;
+  border-color: #00ff99;
+}
+.card {
+  border-radius: 15px;
+}
+</style>
+<h2 class="text-success mb-4">👤 Admin Profili</h2>
+<div class="card p-4 bg-dark text-light border-success shadow-lg">
+  <div class="row g-4 align-items-center">
+    <div class="col-md-4 text-center">
+      {% if profile.image %}
+         <img src="{{ profile.image.url }}" alt="Avatar" class="rounded-circle border border-success shadow" width="120" height="120">
+      {% else %}
+         <img src="https://via.placeholder.com/120x120.png?text=User" alt="Avatar" class="rounded-circle border border-success shadow">
+      {% endif %}
+      <h5 class="mb-0 text-success mt-3">{{ profile.name|default:user.username }}</h5>
+      <span class="badge bg-dark border border-success text-success mt-2">
+        <i class="fa fa-user-shield me-1"></i> Admin
+      </span>
+      <hr class="border-success my-3">
+      <a href="{% url 'profile_edit' profile.pk %}" class="btn btn-sm btn-outline-success">
+        <i class="fa fa-pen me-1"></i> Profilni tahrirlash
+      </a>
+    </div>
+
+    <div class="col-md-8">
+      <div class="mb-3">
+        <label class="form-label text-success">Ism va familiya</label>
+        <input class="form-control custom-input" value="{{ profile.name }}">
+      </div>
+      <div class="mb-3">
+        <label class="form-label text-success">Telefon</label>
+        <input class="form-control custom-input" value="{{ profile.phone }}">
+      </div>
+      <div class="mb-3">
+        <label class="form-label text-success">Login</label>
+        <input class="form-control custom-input" value="{{ profile.login }}">
+      </div>
+      <div class="mb-3">
+        <label class="form-label text-success">Qisqacha haqida</label>
+        <textarea class="form-control custom-input" rows="3" disabled>{{ profile.bio }}</textarea>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

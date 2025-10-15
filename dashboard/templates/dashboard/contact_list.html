@@ -1,0 +1,34 @@
+{% extends 'dashboard/base_admin.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h2 class="text-success mb-4">Men bilan bog'laning</h2>
+<table class="table table-dark table-striped align-middle">
+  <thead>
+  <tr>
+    <th>#</th>
+    <th>Ismi</th>
+    <th>Email</th>
+    <th>Xabar</th>
+    <th>Amallar</th>
+  </tr>
+  </thead>
+  <tbody>
+   {% for c in contacts %}
+  <tr>
+    <td>{{ forloop.counter }}</td>
+    <td>{{ c.name }}</td>
+    <td>{{ c.email }}</td>
+    <td>{{ c.message }}</td>
+    <td>
+      <form action="{% url 'contact_delete' c.id %}" method="post" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Haqiqatan ham o‘chirmoqchimisiz?')">
+              <i class="fa fa-trash"></i>
+            </button>
+          </form>
+    </td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

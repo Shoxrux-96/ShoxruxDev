@@ -1,0 +1,173 @@
+{% extends 'dashboard/base_admin.html' %}
+{% block title %}Portfolio loyihasi{% endblock %}
+
+{% block content %}
+<style>
+  body {
+    background-color: #161b22;
+    color: #e6edf3;
+    font-family: "Poppins", sans-serif;
+  }
+
+  .neo-card {
+    background: #161b22;
+    border-radius: 20px;
+    padding: 40px 35px;
+    box-shadow: 8px 8px 18px #161b22, -8px -8px 18px #161b22;
+    max-width: 1000px;
+    margin: 40px auto;
+    transition: all 0.35s ease;
+  }
+  .neo-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 12px 12px 24px #0d1117, -12px -12px 24px #0d1117;
+  }
+
+  h3 {
+    color: #48c774;
+    font-weight: 600;
+    text-shadow: 0 0 8px #48c77480;
+  }
+
+  label {
+    color: #b5b5b5;
+    font-weight: 500;
+    margin-bottom: 6px;
+    display: inline-block;
+  }
+
+  .form-control,
+  input[type="text"],
+  select,
+  textarea {
+    background-color: #0d1117;
+    border: 1px solid #263226;
+    color: #f0f0f0;
+    border-radius: 12px;
+    padding: 12px 14px;
+    width: 100%;
+    font-size: 15px;
+    transition: all 0.3s ease;
+  }
+
+  input, select, textarea {
+    background: #0d1117 !important;
+    border: 1px solid #263226 !important;
+    color: #fff !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+  }
+
+  .form-control:focus,
+  input:focus,
+  select:focus,
+  textarea:focus {
+    background-color: #202820;
+    border-color: #4fff83;
+    box-shadow: 0 0 10px #48c77470, inset 0 0 10px #48c77430;
+    outline: none;
+  }
+
+  .form-control::placeholder {
+    color: #777;
+  }
+
+  .btn-save {
+    background: linear-gradient(135deg, #00994d, #00994d);
+    border: none;
+    color: white;
+    border-radius: 14px;
+    padding: 13px 32px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: 0.3s ease;
+    box-shadow: 0 0 10px #48c77450, inset 0 0 10px #48c77430;
+    min-width: 160px;
+    min-height: 50px;
+    text-align: center;
+  }
+  .btn-save:hover {
+    background: linear-gradient(135deg, #5ee68e, #3cb371);
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px #48c77490, inset 0 0 15px #48c77440;
+  }
+
+  .btn-cancel {
+    background: linear-gradient(135deg, red, red);
+    border: none;
+    color: white;
+    border-radius: 14px;
+    padding: 13px 32px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: 0.3s ease;
+    box-shadow: 0 0 10px #48c77450, inset 0 0 10px #48c77430;
+    min-width: 160px;
+    min-height: 50px;
+    text-align: center;
+  }
+  .btn-cancel:hover {
+    background: linear-gradient(135deg, #5ee68e, #3cb371);
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px #48c77490, inset 0 0 15px #48c77440;
+  }
+
+  img.preview {
+    width: 140px;
+    border-radius: 12px;
+    border: 1px solid #333;
+    margin-top: 10px;
+    transition: transform 0.3s ease;
+  }
+  img.preview:hover {
+    transform: scale(1.05);
+  }
+
+  @media (max-width: 600px) {
+    .neo-card {
+      padding: 25px 20px;
+      margin: 25px;
+    }
+  }
+</style>
+
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-10">
+      <div class="neo-card">
+        <h3 class="mb-2 text-center">
+          {% if project.pk %} ✏️ Loyihani tahrirlash {% else %} 💼 Yangi loyiha qo‘shish {% endif %}
+        </h3>
+
+        <form method="post" enctype="multipart/form-data">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label for="id_name">📁 Loyiha nomi:</label>
+            {{ form.title }}
+          </div>
+          <div class="mb-3">
+            <label for="id_tag">🏷️ Teg (kategoriya):</label>
+            {{ form.tag }}
+          </div>
+          <div class="mb-3">
+            <label for="id_description">📝 Tavsif:</label>
+            {{ form.description }}
+          </div>
+          <div class="mb-3">
+            <label for="id_image">🖼️ Rasm (ixtiyoriy):</label>
+            {{ form.image }}
+            {% if project.image %}
+              <img src="{{ project.image.url }}" alt="Loyiha rasmi" class="preview">
+            {% endif %}
+          </div>
+
+          <div class="text-center mt-3">
+            <button type="submit" class="btn-save">💾 Saqlash</button>
+            <a href="{% url 'portfolio_list' %}" class="btn-cancel">✖ Bekor qilish</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

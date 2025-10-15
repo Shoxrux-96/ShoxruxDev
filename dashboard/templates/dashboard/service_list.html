@@ -1,0 +1,66 @@
+{% extends 'dashboard/base_admin.html' %}
+{% block title %}Xizmatlar{% endblock %}
+
+{% block content %}
+<style>
+  body {
+  background-color: #161b22;
+  color: #e6edf3;
+  font-family: "Poppins", sans-serif;
+  }
+
+  .btn-green {
+  background-color: #00b35a;
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-green:hover {
+  background-color: #00b35a;
+}
+</style>
+
+<h2 class="mb-4">⚙ Xizmatlar</h2>
+
+<!-- Xizmat qo‘shish tugmasi -->
+<a href="{% url 'service_add' %}" class="btn btn-green mb-3">
+  <i class="fa-solid fa-plus"></i> Yangi xizmat qo‘shish
+</a>
+
+<!-- Jadval -->
+<table class="table table-dark table-striped align-middle">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Nomi</th>
+      <th>Texnologiya</th>
+      <th>Tavsif</th>
+      <th>Amallar</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for s in services %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ s.title }}</td>
+        <td>{{ s.tag }}</td>
+        <td>{{ s.description|truncatewords:15 }}</td>
+        <td class="text-center">
+          <div class="d-flex justify-content-center align-items-center gap-2">
+            <a href="{% url 'service_edit' s.id %}" class="btn btn-sm btn-success shadow-sm">
+                <i class="fa fa-pen"></i>
+            </a>
+            <a href="{% url 'service_delete' s.id %}" class="btn btn-sm btn-danger shadow-sm">
+                <i class="fa fa-trash"></i>
+            </a>
+          </div>
+        </td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="5" class="text-center text-muted">Hech qanday xizmat qo‘shilmagan</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

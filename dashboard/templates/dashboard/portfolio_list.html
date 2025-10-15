@@ -1,0 +1,42 @@
+{% extends 'dashboard/base_admin.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h2 class="text-success mb-4">💼 Portfolio loyihalar</h2>
+<a href="{% url 'portfolio_add' %}" class="btn btn-green mb-3">
+  <i class="fa-solid fa-plus"></i> Yangi loyiha qo‘shish
+</a>
+<table class="table table-dark table-striped align-middle">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Nomi</th>
+      <th>Teg</th>
+      <th>Tavsif</th>
+      <th>Amallar</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for p in portfolios %}
+    <tr>
+      <td>{{ forloop.counter }}</td>
+      <td>{{ p.title }}</td>
+      <td>{{ p.tag }}</td>
+      <td>{{ p.description }}</td>
+      <td>
+        <div class="d-flex justify-content-center align-items-center gap-2">
+            <a href="{% url 'portfolio_edit' p.id %}" class="btn btn-sm btn-primary me-2">
+              <i class="fa fa-pen"></i>
+            </a>
+            <a href="{% url 'portfolio_delete' p.id %}" class="btn btn-sm btn-danger" onclick="return confirm('Haqiqatan o‘chirmoqchimisiz?')">
+               <i class="fa fa-trash"></i>
+            </a>
+        </div>
+      </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5" class="text-center">Hech qanday loyiha topilmadi.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}
